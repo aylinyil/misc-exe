@@ -3,7 +3,9 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, X } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
-import { projects, statusLabel, type Project } from "@/config/projects";
+import { messages } from "@/config/messages";
+import { projectCategories, projects, type Project } from "@/config/projects";
+import type { Language } from "@/config/site";
 import { HardwareButton, Led, Screw } from "@/components/ui/Hardware";
 import hardware from "@/components/ui/Hardware.module.scss";
 import { Television } from "./Television";
@@ -17,32 +19,35 @@ function subscribeToMobile(callback: () => void) {
   return () => query.removeEventListener("change", callback);
 }
 
-function Details({ project, onClose }: { project: Project; onClose: () => void }) {
+type DetailsProps = { language: Language; project: Project; onClose: () => void };
+
+function Details({ language, project, onClose }: DetailsProps) {
   const title = useRef<HTMLHeadingElement>(null);
   useEffect(() => { title.current?.focus({ preventScroll: true }); }, [project.id]);
   const url = project.projectUrl ?? project.googlePlayUrl;
+  const text = messages[language];
 
   return (
     <>
       <div className={styles.terminalBar}>
-        <span className={hardware.label}><Led /> Projektinfo</span>
-        <HardwareButton aria-label="Projektinfo schließen" onClick={onClose}><X size={15} /></HardwareButton>
+        <span className={hardware.label}><Led /> {text.channels.info}</span>
+        <HardwareButton aria-label={text.channels.closeInfo} onClick={onClose}><X size={15} /></HardwareButton>
       </div>
       <div className={styles.terminalContent}>
-        <span className={hardware.label}>{project.type === "game" ? "Spiel" : "App"} / {project.category}</span>
+        <span className={hardware.label}>{text.projectType[project.type]} / {projectCategories[project.category][language]}</span>
         <h2 id="project-info-title" ref={title} tabIndex={-1}>{project.name}</h2>
-        <p>{project.description}</p>
+        <p>{project.description[language]}</p>
         <dl>
-          <div><dt>Plattform</dt><dd>{project.platforms.join(", ")}</dd></div>
-          <div><dt>Status</dt><dd>{statusLabel[project.status]}</dd></div>
+          <div><dt>{text.platform}</dt><dd>{project.platforms.join(", ")}</dd></div>
+          <div><dt>{text.channels.status}</dt><dd>{text.channels.statusLabel[project.status]}</dd></div>
         </dl>
-        {url && <a className={hardware.button} href={url}>Projekt öffnen <ArrowUpRight size={15} /></a>}
+        {url && <a className={hardware.button} href={url}>{text.openProject} <ArrowUpRight size={15} /></a>}
       </div>
     </>
   );
 }
 
-function ProjectSheet({ project, onClose }: { project: Project; onClose: () => void }) {
+function ProjectSheet({ language, project, onClose }: DetailsProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const reduce = useReducedMotion();
 
@@ -67,18 +72,19 @@ function ProjectSheet({ project, onClose }: { project: Project; onClose: () => v
         exit={{ y: reduce ? 0 : "100%", opacity: 0 }}
         transition={{ duration: reduce ? 0 : .24 }}
       >
-        <Details project={project} onClose={onClose} />
+        <Details language={language} project={project} onClose={onClose} />
       </motion.div>
     </dialog>
   );
 }
 
-export function Channels() {
+export function Channels({ language }: { language: Language }) {
   const [preview, setPreview] = useState<string>();
   const [details, setDetails] = useState<Project>();
   const opener = useRef<HTMLButtonElement>(null);
   const mobile = useSyncExternalStore(subscribeToMobile, () => window.matchMedia(mobileQuery).matches, () => false);
   const reduce = useReducedMotion();
+  const text = messages[language].channels;
 
   function closeDetails() {
     setDetails(undefined);
@@ -92,9 +98,9 @@ export function Channels() {
   }
 
   return (
-    <section className={`${hardware.panel} ${styles.gallery}`} aria-label="CRT-Galerie">
+    <section className={`${hardware.panel} ${styles.gallery}`} aria-label={text.gallery}>
       <div className={styles.galleryHead}>
-        <span className="flex items-center gap-3"><Screw /><span className={hardware.label}>CRT-Galerie</span></span>
+        <span className="flex items-center gap-3"><Screw /><span className={hardware.label}>{text.gallery}</span></span>
         <Screw />
       </div>
       <div className={styles.workbench} data-details={Boolean(details && !mobile)}>
@@ -102,6 +108,7 @@ export function Channels() {
           {projects.map((project) => (
             <Television
               key={project.id}
+              language={language}
               project={project}
               playing={preview === project.id}
               selected={details?.id === project.id}
@@ -123,13 +130,13 @@ export function Channels() {
               transition={{ duration: reduce ? 0 : .22 }}
               onKeyDown={(event) => { if (event.key === "Escape") closeDetails(); }}
             >
-              <Details project={details} onClose={closeDetails} />
+              <Details language={language} project={details} onClose={closeDetails} />
             </motion.aside>
           )}
         </AnimatePresence>
       </div>
       <AnimatePresence onExitComplete={() => { if (mobile && !details) opener.current?.focus({ preventScroll: true }); }}>
-        {details && mobile && <ProjectSheet key="sheet" project={details} onClose={closeDetails} />}
+        {details && mobile && <ProjectSheet key="sheet" language={language} project={details} onClose={closeDetails} />}
       </AnimatePresence>
     </section>
   );

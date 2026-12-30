@@ -1,5 +1,7 @@
+export type Language = "de" | "en";
+export type LocalizedText = Record<Language, string>;
+
 export const site = {
   name: "MISC.EXE",
-  description: "Ein interaktives Archiv für selbst entwickelte Apps und Spiele.",
   language: "de",
-} as const;
+} as const satisfies { name: string; language: Language };

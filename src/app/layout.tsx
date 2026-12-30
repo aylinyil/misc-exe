@@ -4,9 +4,7 @@ import "@fontsource/press-start-2p/latin-400.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: site.name + " · Software-Archiv",
-  description: site.description,
-  openGraph: { type: "website", title: site.name, description: site.description, locale: "de_DE" },
+  openGraph: { type: "website", title: site.name },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

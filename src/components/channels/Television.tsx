@@ -4,12 +4,15 @@ import Image from "next/image";
 import { ArrowUpRight, Pause, Play } from "lucide-react";
 import { useReducedMotion } from "motion/react";
 import { useState, type CSSProperties, type MouseEvent } from "react";
-import type { Project } from "@/config/projects";
+import { messages } from "@/config/messages";
+import { projectCategories, type Project } from "@/config/projects";
+import type { Language } from "@/config/site";
 import { HardwareButton, Led, Screw } from "@/components/ui/Hardware";
 import hardware from "@/components/ui/Hardware.module.scss";
 import styles from "./Channels.module.scss";
 
-export function Television({ project, playing, selected, onPlay, onPause, onOpen }: {
+export function Television({ language, project, playing, selected, onPlay, onPause, onOpen }: {
+  language: Language;
   project: Project;
   playing: boolean;
   selected: boolean;
@@ -20,6 +23,7 @@ export function Television({ project, playing, selected, onPlay, onPause, onOpen
   const [unavailable, setUnavailable] = useState(false);
   const reduce = useReducedMotion();
   const { tv, trailer } = project;
+  const text = messages[language].channels;
 
   return (
     <article className={styles.set} style={{ "--project-accent": project.accent } as CSSProperties}>
@@ -28,7 +32,7 @@ export function Television({ project, playing, selected, onPlay, onPause, onOpen
         className={styles.tv}
         data-theme={tv.theme}
         data-custom={Boolean(tv.housing)}
-        aria-label={project.name + " – Projektdetails"}
+        aria-label={project.name + " – " + text.details}
         aria-expanded={selected}
         onClick={onOpen}
       >
@@ -80,10 +84,10 @@ export function Television({ project, playing, selected, onPlay, onPause, onOpen
         </span>
       </button>
       <div className={styles.caption}>
-        <div><h2>{project.name}</h2><p>{project.category}</p></div>
+        <div><h2>{project.name}</h2><p>{projectCategories[project.category][language]}</p></div>
         {trailer && !unavailable && (
           <HardwareButton
-            aria-label={playing ? project.name + " – Vorschau pausieren" : project.name + " – Vorschau abspielen"}
+            aria-label={project.name + " – " + (playing ? text.pause : text.play)}
             onClick={playing ? onPause : onPlay}
           >
             {playing ? <Pause size={15} /> : <Play size={15} />}

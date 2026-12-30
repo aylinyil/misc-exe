@@ -1,3 +1,11 @@
+import type { LocalizedText } from "./site";
+
+export const projectCategories = {
+  languages: { de: "Sprachen & Lernen", en: "Languages & Learning" },
+  concerts: { de: "Musik & Konzerte", en: "Music & Concerts" },
+  space: { de: "Weltraum & Arcade", en: "Space & Arcade" },
+} satisfies Record<string, LocalizedText>;
+
 export type ImageAsset = {
   src: string;
   placeholder?: boolean;
@@ -14,9 +22,9 @@ export type Project = {
   id: string;
   slug: string;
   name: string;
-  description: string;
+  description: LocalizedText;
   type: "app" | "game";
-  category: string;
+  category: keyof typeof projectCategories;
   platforms: readonly string[];
   status: "concept" | "development" | "released";
   projectUrl?: string;
@@ -33,12 +41,6 @@ export type Project = {
   accent: string;
 };
 
-export const statusLabel: Record<Project["status"], string> = {
-  concept: "Konzept",
-  development: "In Entwicklung",
-  released: "Veröffentlicht",
-};
-
 function demoMedia(slug: string, coverPosition: string, previewPosition: string) {
   const src = "/assets/artwork/" + slug + ".webp";
   return {
@@ -53,9 +55,12 @@ export const projects: readonly [Project, ...Project[]] = [
     id: "01",
     slug: "kotoba",
     name: "Kotoba",
-    description: "Eine App zum Japanischlernen. Übe Kana, lerne neue Vokabeln und wiederhole sie in kurzen Einheiten.",
+    description: {
+      de: "Eine App zum Japanischlernen. Übe Kana, lerne neue Vokabeln und wiederhole sie in kurzen Einheiten.",
+      en: "An app for learning Japanese. Practice kana, learn new vocabulary, and review it in short sessions.",
+    },
     type: "app",
-    category: "Sprachen & Lernen",
+    category: "languages",
     platforms: ["Android"],
     status: "development",
     accent: "#d4ae73",
@@ -70,9 +75,12 @@ export const projects: readonly [Project, ...Project[]] = [
     id: "02",
     slug: "encore",
     name: "Encore",
-    description: "Ein Tagebuch für Konzerte. Halte besuchte Shows, Lieblingsmomente und die Musik fest, die dich durch den Abend begleitet hat.",
+    description: {
+      de: "Ein Tagebuch für Konzerte. Halte besuchte Shows, Lieblingsmomente und die Musik fest, die dich durch den Abend begleitet hat.",
+      en: "A concert journal. Keep track of the shows you attended, your favorite moments, and the music that carried you through the night.",
+    },
     type: "app",
-    category: "Musik & Konzerte",
+    category: "concerts",
     platforms: ["Android"],
     status: "development",
     accent: "#d29287",
@@ -87,9 +95,12 @@ export const projects: readonly [Project, ...Project[]] = [
     id: "03",
     slug: "orbit-zero",
     name: "Orbit Zero",
-    description: "Ein Weltraumspiel über die Erkundung ferner Umlaufbahnen. Steuere dein Schiff durch unbekannte Sektoren und entdecke, was zwischen den Sternen liegt.",
+    description: {
+      de: "Ein Weltraumspiel über die Erkundung ferner Umlaufbahnen. Steuere dein Schiff durch unbekannte Sektoren und entdecke, was zwischen den Sternen liegt.",
+      en: "A space game about exploring distant orbits. Pilot your ship through uncharted sectors and discover what lies between the stars.",
+    },
     type: "game",
-    category: "Weltraum & Arcade",
+    category: "space",
     platforms: ["Desktop"],
     status: "concept",
     accent: "#a2cdb0",
