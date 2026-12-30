@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --night: #141718;
+  --graphite: #252a28;
+  --olive: #555b48;
+  --amber: #d99a36;
+  --brass: #a88a52;
+  --cream: #c9b89a;
+  --burgundy: #693a3d;
+  --phosphor: #a2cdb0;
+  --ink: #e6d9bb;
+  --muted: #aca28c;
+  --edge: #4a4638;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --font-pixel: "Press Start 2P", var(--font-mono);
+}
+
+body {
+  min-height: 100dvh;
+  background: var(--night);
+  color: var(--ink);
+  font-family: var(--font-mono);
+}
+
+button:not(:disabled) { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--phosphor); outline-offset: 4px; }
+::selection { color: #141718; background: var(--amber); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
