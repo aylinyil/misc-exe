@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "basePath": "/assets/audio/sfx/",
+  "defaultEnabled": false,
+  "sounds": {
+    "cat-purr": {
+      "src": "cat-purr.mp3",
+      "durationMs": 5640,
+      "gain": 0.35,
+      "loop": false
+    },
+    "cat-meow": {
+      "src": "cat-meow.mp3",
+      "durationMs": 1584,
+      "gain": 0.8,
+      "loop": false
+    },
+    "crt-glitch": {
+      "src": "crt-glitch.mp3",
+      "durationMs": 744,
+      "gain": 0.38,
+      "loop": false
+    },
+    "crt-power-on": {
+      "src": "crt-power-on.mp3",
+      "durationMs": 720,
+      "gain": 0.26,
+      "loop": false
+    },
+    "mechanical-click": {
+      "src": "mechanical-click.mp3",
+      "durationMs": 432,
+      "gain": 0.28,
+      "loop": false
+    }
+  }
+}

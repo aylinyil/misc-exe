@@ -5,7 +5,13 @@ import type { Project } from "@/config/projects";
 import type { Language } from "@/config/site";
 import styles from "./Archive.module.scss";
 
-export function ProjectBox({ language, project, active, eager }: { language: Language; project: Project; active: boolean; eager: boolean }) {
+export function ProjectBox({ language, project, active, eager, sizes = "235px" }: {
+  language: Language;
+  project: Project;
+  active: boolean;
+  eager: boolean;
+  sizes?: string;
+}) {
   const { cover, spine, back } = project.packaging;
   const text = messages[language];
   return (
@@ -15,8 +21,8 @@ export function ProjectBox({ language, project, active, eager }: { language: Lan
       data-active={active}
       style={{ "--case-accent": project.accent } as CSSProperties}
     >
-      <span className={`${styles.face} ${styles.front}`}>
-        <Image src={cover.src} alt="" fill loading={eager ? "eager" : "lazy"} sizes="235px" style={{ objectPosition: cover.position }} />
+      <span className={`${styles.face} ${styles.front}`} data-glitch-cover="">
+        <Image src={cover.src} alt="" fill loading={eager ? "eager" : "lazy"} sizes={sizes} style={{ objectPosition: cover.position }} />
         <span className={styles.coverLabel}>
           <span>{text.projectType[project.type]} / {project.id}</span>
           <strong>{project.name}</strong>
@@ -27,7 +33,7 @@ export function ProjectBox({ language, project, active, eager }: { language: Lan
         {!spine && <span>{project.name}<small>{project.id}</small></span>}
       </span>
       <span className={`${styles.face} ${styles.back}`}>
-        {back ? <Image src={back.src} alt="" fill sizes="235px" style={{ objectPosition: back.position }} /> : <span>{project.name}<br /><small>{text.archive.placeholder}</small></span>}
+        {back ? <Image src={back.src} alt="" fill sizes={sizes} style={{ objectPosition: back.position }} /> : <span>{project.name}<br /><small>{text.archive.placeholder}</small></span>}
       </span>
       <span className={`${styles.face} ${styles.right}`} />
       <span className={`${styles.face} ${styles.top}`} />

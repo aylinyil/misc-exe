@@ -1,5 +1,6 @@
 import { Portfolio } from "@/components/Portfolio";
+import { getAboutNotebook } from "@/config/about";
 
 export default function Home() {
-  return <Portfolio />;
+  return <Portfolio aboutNotebook={getAboutNotebook()} />;
 }

@@ -3,7 +3,8 @@
 import Image from "next/image";
 import { ArrowUpRight, Pause, Play } from "lucide-react";
 import { useReducedMotion } from "motion/react";
-import { useState, type CSSProperties, type MouseEvent } from "react";
+import { useCallback, useState, type CSSProperties, type Ref } from "react";
+import { attachTrailer } from "@/audio/sound";
 import { messages } from "@/config/messages";
 import { projectCategories, type Project } from "@/config/projects";
 import type { Language } from "@/config/site";
@@ -11,30 +12,42 @@ import { HardwareButton, Led, Screw } from "@/components/ui/Hardware";
 import hardware from "@/components/ui/Hardware.module.scss";
 import styles from "./Channels.module.scss";
 
-export function Television({ language, project, playing, selected, onPlay, onPause, onOpen }: {
+export type PreviewMode = "hover" | "manual";
+
+export function Television({ language, project, playback, focused = false, buttonRef, onPlay, onPause, onOpen }: {
   language: Language;
   project: Project;
-  playing: boolean;
-  selected: boolean;
-  onPlay: () => void;
+  playback?: PreviewMode;
+  focused?: boolean;
+  buttonRef?: Ref<HTMLButtonElement>;
+  onPlay: (mode: PreviewMode) => void;
   onPause: () => void;
-  onOpen: (event: MouseEvent<HTMLButtonElement>) => void;
+  onOpen?: () => void;
 }) {
   const [unavailable, setUnavailable] = useState(false);
   const reduce = useReducedMotion();
   const { tv, trailer } = project;
   const text = messages[language].channels;
+  const playing = playback !== undefined;
+  const playbackAction = playing ? text.pause : text.play;
+  const canPlay = Boolean(trailer && !unavailable);
+  const showVideo = canPlay && (focused || playing);
+  const trailerRef = useCallback((video: HTMLVideoElement | null) => attachTrailer(video, playback === "manual"), [playback]);
+  const toggle = playing ? onPause : () => onPlay("manual");
 
   return (
     <article className={styles.set} style={{ "--project-accent": project.accent } as CSSProperties}>
       <button
+        ref={buttonRef}
         type="button"
         className={styles.tv}
+        data-glitch="tv"
         data-theme={tv.theme}
         data-custom={Boolean(tv.housing)}
-        aria-label={project.name + " – " + text.details}
-        aria-expanded={selected}
-        onClick={onOpen}
+        data-focused={focused || undefined}
+        aria-label={project.name + " – " + (focused ? playbackAction : text.details)}
+        disabled={focused && !canPlay}
+        onClick={focused ? toggle : onOpen}
       >
         {tv.housing ? (
           <Image className={styles.housing} src={tv.housing.src} alt="" fill sizes="(max-width: 640px) 90vw, 380px" />
@@ -50,23 +63,25 @@ export function Television({ language, project, playing, selected, onPlay, onPau
         )}
         <span
           className={styles.screen}
+          data-glitch-screen=""
           style={{ left: tv.screen.x + "%", top: tv.screen.y + "%", width: tv.screen.width + "%", height: tv.screen.height + "%" }}
           onPointerEnter={(event) => {
-            if (event.pointerType === "mouse" && !reduce && trailer && !unavailable) onPlay();
+            if (!focused && event.pointerType === "mouse" && !reduce && canPlay) onPlay("hover");
           }}
           onPointerLeave={(event) => {
-            if (event.pointerType === "mouse") onPause();
+            if (!focused && event.pointerType === "mouse" && playback === "hover") onPause();
           }}
         >
           <Image src={project.preview.src} alt="" fill sizes="(max-width: 640px) 76vw, 300px" style={{ objectPosition: project.preview.position }} />
-          {playing && trailer && !unavailable && (
+          {showVideo && trailer && (
             <video
               className={styles.video}
-              autoPlay
+              ref={playing ? trailerRef : undefined}
               loop
               muted
               playsInline
-              preload="none"
+              preload={focused ? "metadata" : "none"}
+              poster={focused ? project.preview.src : undefined}
               aria-hidden="true"
               onError={() => { setUnavailable(true); onPause(); }}
             >
@@ -77,24 +92,28 @@ export function Television({ language, project, playing, selected, onPlay, onPau
               />
             </video>
           )}
+          <span className={styles.noise} data-glitch-noise="" aria-hidden="true" />
           {tv.effects.scanlines && <span className={styles.scanlines} aria-hidden="true" />}
           {tv.effects.reflection && <span className={styles.reflection} aria-hidden="true" />}
           {tv.effects.overlay && <Image className={styles.overlay} src={tv.effects.overlay.src} alt="" fill sizes="(max-width: 640px) 76vw, 300px" />}
-          {(trailer?.placeholder || project.preview.placeholder) && <span className={styles.demo}>DEMO</span>}
+          {(showVideo ? trailer?.placeholder : project.preview.placeholder) && (
+            <span className={styles.demo}>DEMO</span>
+          )}
         </span>
       </button>
-      <div className={styles.caption}>
-        <div><h2>{project.name}</h2><p>{projectCategories[project.category][language]}</p></div>
-        {trailer && !unavailable && (
+      <div className={styles.caption} data-glitch-caption="">
+        {!focused && <div><h2>{project.name}</h2><p>{projectCategories[project.category][language]}</p></div>}
+        {canPlay ? (
           <HardwareButton
-            aria-label={project.name + " – " + (playing ? text.pause : text.play)}
-            onClick={playing ? onPause : onPlay}
+            aria-label={project.name + " – " + playbackAction}
+            onClick={toggle}
           >
-            {playing ? <Pause size={15} /> : <Play size={15} />}
+            {playing ? <Pause size={15} aria-hidden="true" /> : <Play size={15} aria-hidden="true" />}
+            {focused && playbackAction}
           </HardwareButton>
-        )}
+        ) : focused && <p>{text.unavailable}</p>}
       </div>
-      {project.googlePlayUrl && (
+      {!focused && project.googlePlayUrl && (
         <a className={`${hardware.button} mt-2`} href={project.googlePlayUrl}>Google Play <ArrowUpRight size={14} /></a>
       )}
     </article>

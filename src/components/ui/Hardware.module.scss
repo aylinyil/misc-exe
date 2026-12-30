@@ -19,6 +19,7 @@
   text-transform: uppercase;
   text-decoration: none;
   transition: color .18s, background-color .18s, border-color .18s;
+  &[data-sound-switch] { padding: 0; width: 42px; flex-shrink: 0; }
   &:hover { color: #fff0c8; border-color: var(--brass); }
   &:active { transform: translateY(2px); box-shadow: inset 0 2px 5px #0009; }
   &:disabled { opacity: .48; }
@@ -64,6 +65,8 @@
   text-transform: uppercase;
   color: var(--muted);
 }
+
+.hint { color: var(--muted); font-size: .72rem; text-align: center; margin-top: 15px; }
 
 .dialog {
   @include hardware.metal;

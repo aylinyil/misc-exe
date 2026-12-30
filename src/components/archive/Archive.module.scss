@@ -38,10 +38,12 @@
   scrollbar-width: thin;
   scrollbar-color: #675438 #141615;
 }
-.track {
+.track, .focusedBox {
   --box-width: clamp(132px, 16vw, 221px);
   --box-height: calc(var(--box-width) * 1.39);
   --box-depth: calc(var(--box-width) * .19);
+}
+.track {
   --slot-closed: calc(var(--box-width) * .45);
   --slot-open: calc(var(--box-width) * 1.09);
   display: flex;
@@ -52,6 +54,15 @@
   gap: clamp(6px, 1.4vw, 17px);
   padding: 27px 15px 19px;
   touch-action: pan-y;
+}
+.focusedBox {
+  --box-width: clamp(160px, 16vw, 221px);
+  display: grid;
+  position: relative;
+  place-items: center;
+  perspective: 1000px;
+  width: calc(var(--box-width) * 1.12);
+  height: calc(var(--box-height) + 10px);
 }
 .slot {
   position: relative;
@@ -166,10 +177,6 @@
   flex-wrap: wrap;
   gap: 12px clamp(16px, 3.2vw, 46px);
   dd { margin-top: .38rem; font-size: .84rem; }
-}
-.unavailable {
-  display: inline-flex; gap: .5rem; align-items: center; font-size: .72rem;
-  padding: .6rem .7rem; border: 1px solid #554b39; color: var(--muted); border-radius: 3px;
 }
 @media (max-width: 600px) {
   .track { --box-width: 130px; gap: 5px; padding: 22px 10px 14px; }

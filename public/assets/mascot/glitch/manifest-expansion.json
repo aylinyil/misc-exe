@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "character": "Glitch",
+  "extension": "additional-behaviors",
+  "baseManifest": "manifest.json",
+  "frameSize": {
+    "width": 384,
+    "height": 320
+  },
+  "anchor": {
+    "x": 192,
+    "y": 230
+  },
+  "nativeDirection": {
+    "paw-swipe": "right",
+    "knead": "right"
+  },
+  "mirrorLeft": true,
+  "sequences": {
+    "paw-lick": {
+      "frames": [
+        "frames/paw-lick/01.png",
+        "frames/paw-lick/02.png",
+        "frames/paw-lick/03.png",
+        "frames/paw-lick/04.png"
+      ],
+      "sheet": "sheets/paw-lick.png",
+      "frameCount": 4,
+      "durationMs": [
+        220,
+        300,
+        330,
+        160
+      ],
+      "loop": false
+    },
+    "face-clean": {
+      "frames": [
+        "frames/face-clean/01.png",
+        "frames/face-clean/02.png",
+        "frames/face-clean/03.png",
+        "frames/face-clean/04.png"
+      ],
+      "sheet": "sheets/face-clean.png",
+      "frameCount": 4,
+      "durationMs": [
+        220,
+        330,
+        290,
+        220
+      ],
+      "loop": false
+    },
+    "yawn": {
+      "frames": [
+        "frames/yawn/01.png",
+        "frames/yawn/02.png",
+        "frames/yawn/03.png",
+        "frames/yawn/04.png"
+      ],
+      "sheet": "sheets/yawn.png",
+      "frameCount": 4,
+      "durationMs": [
+        180,
+        250,
+        450,
+        250
+      ],
+      "loop": false
+    },
+    "loaf": {
+      "frames": [
+        "frames/loaf/01.png",
+        "frames/loaf/02.png",
+        "frames/loaf/03.png",
+        "frames/loaf/04.png"
+      ],
+      "sheet": "sheets/loaf.png",
+      "frameCount": 4,
+      "durationMs": [
+        2800,
+        160,
+        650,
+        160
+      ],
+      "loop": true
+    },
+    "knead": {
+      "frames": [
+        "frames/knead/01.png",
+        "frames/knead/02.png",
+        "frames/knead/03.png",
+        "frames/knead/04.png"
+      ],
+      "sheet": "sheets/knead.png",
+      "frameCount": 4,
+      "durationMs": [
+        320,
+        320,
+        320,
+        450
+      ],
+      "loop": true
+    },
+    "peek": {
+      "frames": [
+        "frames/peek/01.png",
+        "frames/peek/02.png",
+        "frames/peek/03.png",
+        "frames/peek/04.png"
+      ],
+      "sheet": "sheets/peek.png",
+      "frameCount": 4,
+      "durationMs": [
+        220,
+        220,
+        550,
+        450
+      ],
+      "loop": false
+    },
+    "paw-swipe": {
+      "frames": [
+        "frames/paw-swipe/01.png",
+        "frames/paw-swipe/02.png",
+        "frames/paw-swipe/03.png",
+        "frames/paw-swipe/04.png"
+      ],
+      "sheet": "sheets/paw-swipe.png",
+      "frameCount": 4,
+      "durationMs": [
+        180,
+        130,
+        220,
+        180
+      ],
+      "loop": false
+    },
+    "head-tilt": {
+      "frames": [
+        "frames/head-tilt/01.png",
+        "frames/head-tilt/02.png",
+        "frames/head-tilt/03.png",
+        "frames/head-tilt/04.png"
+      ],
+      "sheet": "sheets/head-tilt.png",
+      "frameCount": 4,
+      "durationMs": [
+        200,
+        300,
+        500,
+        250
+      ],
+      "loop": false
+    }
+  },
+  "aliases": {
+    "tv-tap": "paw-swipe"
+  }
+}
