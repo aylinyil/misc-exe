@@ -17,7 +17,7 @@
   min-height: 46px;
   padding: 0;
   border-color: #786143;
-  background: linear-gradient(170deg, #5c4d34a6, #292720 65%, #211e17), url("/assets/textures/grain.webp");
+  background: linear-gradient(170deg, #5c4d34a6, #292720 65%, #211e17), var(--grain-texture);
   color: var(--ink);
   text-align: start;
   text-transform: none;

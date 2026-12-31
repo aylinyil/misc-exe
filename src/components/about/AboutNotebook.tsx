@@ -7,6 +7,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties
 import type { AboutNotebookConfig, AboutNotebookIllustration } from "@/config/about";
 import { sentinelSecurityUrl, type AboutJournalPage } from "@/config/aboutJournal";
 import { messages } from "@/config/messages";
+import { publicAsset } from "@/config/paths";
 import type { Language } from "@/config/site";
 import { HardwareButton } from "../ui/Hardware";
 import { SoundSwitch } from "../ui/SoundSwitch";
@@ -18,6 +19,7 @@ function Illustration({ asset, className }: { asset: AboutNotebookIllustration; 
   return (
     <Image
       {...asset}
+      src={publicAsset(asset.src)}
       className={`${styles.illustration} ${className}`}
       alt=""
       loading="eager"
@@ -237,7 +239,7 @@ export function AboutNotebook({ content, language, onDismiss }: {
                 <div className={styles.lid}>
                   <motion.div className={styles.cover} style={{ visibility: coverVisibility }} aria-hidden="true">
                     <Image
-                      src={cover.src}
+                      src={publicAsset(cover.src)}
                       alt=""
                       fill
                       sizes="(max-width: 575px) 95vw, (max-width: 800px) and (orientation: portrait) 544px, 530px"

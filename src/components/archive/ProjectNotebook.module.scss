@@ -63,7 +63,7 @@
 .page {
   min-width: 0;
   padding: clamp(13px, 1.65vw, 26px);
-  background: linear-gradient(150deg, #77857019, #0b130d50), url("/assets/textures/grain.webp"), #1a221b;
+  background: linear-gradient(150deg, #77857019, #0b130d50), var(--grain-texture), #1a221b;
 }
 .record {
   border-inline-end: 1px solid #4d5949;

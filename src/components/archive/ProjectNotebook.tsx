@@ -5,6 +5,7 @@ import { ArrowUpRight, Images, NotebookTabs, X } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
 import { messages } from "@/config/messages";
+import { publicAsset } from "@/config/paths";
 import { projectCategories, type Project } from "@/config/projects";
 import type { Language } from "@/config/site";
 import { HardwareButton, Led } from "@/components/ui/Hardware";
@@ -89,7 +90,7 @@ export function ProjectNotebook({ language, project, onClose }: {
             ) : (
               <>
                 <figure className={styles.artwork}>
-                  <Image src={project.preview.src} alt="" fill sizes="(max-width: 600px) 88vw, 420px" style={{ objectPosition: project.preview.position }} />
+                  <Image src={publicAsset(project.preview.src)} alt="" fill sizes="(max-width: 600px) 88vw, 420px" style={{ objectPosition: project.preview.position }} />
                   <figcaption>{project.preview.placeholder ? labels.previewArt : labels.previewImage}</figcaption>
                 </figure>
                 <p className={styles.missingScreens}>{labels.screenshotPlaceholder}</p>

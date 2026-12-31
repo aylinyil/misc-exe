@@ -32,7 +32,22 @@ npm run test:e2e
 
 Playwright verwendet einen laufenden lokalen Server auf Port 3000 oder startet ihn selbst. Die Tests unter `tests/glitch.spec.ts` nutzen isolierte Browsersitzungen. Für lange Abläufe und seltene Routen steuern sie Uhr und Zufall im Testbrowser. Die Tonprüfung läuft in Echtzeit. Im Anwendungscode sind keine Testschalter erforderlich.
 
-Next.js exportiert die Website beim Build statisch nach `out/`. Der Inhalt dieses Verzeichnisses kann auf einem statischen Webserver oder statischen Hosting bereitgestellt werden. Die Asset-Pfade gehen von einer Bereitstellung am Domain-Root aus.
+## GitHub Pages
+
+Next.js exportiert die Website statisch nach `out/`. Der Workflow unter `.github/workflows/deploy.yml` installiert die Abhängigkeiten aus dem Lockfile, baut die Website bei Pushes auf `main` und stellt den Export über GitHub Pages bereit.
+
+Wähle im Repository `aylinyil/misc-exe` unter **Settings → Pages → Source** die Option **GitHub Actions**. Für ein Projekt-Repository namens `misc-exe` lautet die Adresse <https://aylinyil.github.io/misc-exe/>. Der Workflow übernimmt den Base Path aus der Pages-Konfiguration des jeweiligen Repositorys. Die Links mit `#archive` und `#channels` bleiben auch unter `/misc-exe/` gültig.
+
+Lokal baut `npm run build` für die Domain-Wurzel. Für eine Vorschau unter dem GitHub-Pages-Pfad lässt sich derselbe Export lokal unter einem Unterverzeichnis bereitstellen.
+
+```sh
+NEXT_PUBLIC_BASE_PATH=/misc-exe npm run build
+preview_dir="$(mktemp -d)"
+ln -s "$PWD/out" "$preview_dir/misc-exe"
+python3 -m http.server 4173 --bind 127.0.0.1 --directory "$preview_dir"
+```
+
+Die Vorschau ist unter <http://127.0.0.1:4173/misc-exe/> erreichbar.
 
 ## Aufbau
 

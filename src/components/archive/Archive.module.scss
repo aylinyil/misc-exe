@@ -23,7 +23,7 @@
     linear-gradient(90deg, #0b0c0be0, transparent 22% 78%, #0b0c0be0),
     radial-gradient(ellipse at 48% 0%, #7c6c4447, transparent 65%),
     repeating-linear-gradient(0deg, #ffffff08 0 1px, transparent 1px 9px),
-    url("/assets/textures/grain.webp"), #181a16;
+    var(--grain-texture), #181a16;
   &::before {
     content: "";
     position: absolute;
@@ -93,7 +93,7 @@
   backface-visibility: hidden;
   border: 2px solid #38332a;
   border-radius: 3px;
-  background: #282722 url("/assets/textures/grain.webp");
+  background: #282722 var(--grain-texture);
   box-shadow: inset 0 0 12px #080908b0, inset 0 1px #fff3;
   img { object-fit: cover; }
 }
@@ -154,7 +154,7 @@
   height: 19px;
   border-top: 1px solid #827253;
   border-bottom: 1px solid #111;
-  background: linear-gradient(#665a4390, #2f2c24 54%, #171711), url("/assets/textures/grain.webp");
+  background: linear-gradient(#665a4390, #2f2c24 54%, #171711), var(--grain-texture);
   box-shadow: 0 -7px 21px #0007;
 }
 .readout {

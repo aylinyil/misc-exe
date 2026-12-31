@@ -15,6 +15,9 @@
   --edge: #4a4638;
   --font-mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --font-pixel: "Press Start 2P", var(--font-mono);
+  --grain-texture: url("../../public/assets/textures/grain.webp");
+  --archive-texture: url("../../public/assets/textures/archive-room.webp");
+  --workshop-texture: url("../../public/assets/textures/workshop.webp");
 }
 
 body {

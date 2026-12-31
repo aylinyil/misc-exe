@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Caveat Journal";
-  src: url("/assets/fonts/caveat/caveat-latin.woff2") format("woff2");
+  src: url("../../../public/assets/fonts/caveat/caveat-latin.woff2") format("woff2");
   font-style: normal;
   font-weight: 400 700;
   font-display: swap;
@@ -88,7 +88,7 @@
   min-height: 0;
   padding: 7px 8px 10px 6px;
   border: 1px solid #100f0e;
-  background: #282724 url("/assets/textures/grain.webp");
+  background: #282724 var(--grain-texture);
 }
 
 .base {
@@ -182,7 +182,7 @@
     linear-gradient(#8063381e, transparent 12px calc(100% - 14px), #8063382e),
     radial-gradient(ellipse at var(--outer-edge) 96%, #81623631, transparent 31%),
     radial-gradient(ellipse at 34% 30%, #fff3ce60, transparent 72%),
-    url("/assets/textures/grain.webp"),
+    var(--grain-texture),
     #dbcca7;
   box-shadow: inset 0 0 9px #60442522, 0 2px #9f906d, 0 4px #b5a17e, 0 5px #665739;
   color: #252319;
@@ -356,7 +356,7 @@
   }
   .spine {
     inset-inline-start: calc(50% - 10px + 5px * var(--fold-progress));
-    background: linear-gradient(90deg, #121211bd, #1d1b19 38%, #0c0c0b 72%, #14141490), url("/assets/textures/grain.webp");
+    background: linear-gradient(90deg, #121211bd, #1d1b19 38%, #0c0c0b 72%, #14141490), var(--grain-texture);
   }
 }
 
@@ -445,7 +445,7 @@
     .paper { scrollbar-width: none; }
     .spine {
       inset: calc(var(--left-sheet) - 10px + 5px * var(--fold-progress)) 0 auto;
-      background: linear-gradient(#121211ac, #1d1b19 38%, #0c0c0b 72%, #14141480), url("/assets/textures/grain.webp");
+      background: linear-gradient(#121211ac, #1d1b19 38%, #0c0c0b 72%, #14141480), var(--grain-texture);
     }
   }
 }

@@ -6,12 +6,12 @@
     linear-gradient(180deg,#14171841 5%,#14171883 60%,#141718 100%),
     var(--view-background) center top / max(100%, 1050px) auto no-repeat,
     var(--night);
-  &[data-view="archive"] { --view-background: url("/assets/textures/archive-room.webp"); }
-  &[data-view="channels"] { --view-background: url("/assets/textures/workshop.webp"); }
+  &[data-view="archive"] { --view-background: var(--archive-texture); }
+  &[data-view="channels"] { --view-background: var(--workshop-texture); }
 }
 .shell { width: min(100% - clamp(24px, 7vw, 112px), 1170px); margin-inline: auto; }
 .masthead {
-  background: linear-gradient(#2b2c25eb,#1b1d1aee), url("/assets/textures/grain.webp");
+  background: linear-gradient(#2b2c25eb,#1b1d1aee), var(--grain-texture);
   border-bottom: 1px solid #625137;
   box-shadow: 0 3px 14px #000b, inset 0 1px #ffffff18;
 }

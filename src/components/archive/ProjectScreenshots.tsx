@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Maximize2, X } from "lucide-react";
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import { messages } from "@/config/messages";
+import { publicAsset } from "@/config/paths";
 import type { ProjectScreenshot } from "@/config/projects";
 import type { Language } from "@/config/site";
 import { HardwareButton } from "@/components/ui/Hardware";
@@ -39,7 +40,7 @@ export function ProjectScreenshots({ screenshots, language }: {
             onClick={() => setActive(screenshot)}
           >
             <Image
-              src={screenshot.src}
+              src={publicAsset(screenshot.src)}
               alt=""
               fill
               sizes="(max-width: 640px) 45vw, (max-width: 840px) 30vw, (max-width: 1280px) 21vw, 260px"
@@ -68,7 +69,7 @@ export function ProjectScreenshots({ screenshots, language }: {
             </header>
             <Image
               className={styles.lightboxImage}
-              src={active.src}
+              src={publicAsset(active.src)}
               alt={active.alt[language]}
               width={active.width}
               height={active.height}

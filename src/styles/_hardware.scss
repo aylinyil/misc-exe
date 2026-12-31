@@ -1,7 +1,7 @@
 @mixin metal {
   background:
     linear-gradient(168deg, rgb(225 208 163 / 9%), transparent 32%, rgb(0 0 0 / 23%)),
-    url("/assets/textures/grain.webp"),
+    var(--grain-texture),
     var(--graphite);
   border: 1px solid var(--edge);
   box-shadow: inset 0 1px rgb(232 213 169 / 14%), inset 0 -3px rgb(0 0 0 / 32%), 0 12px 26px rgb(0 0 0 / 37%);
@@ -9,6 +9,6 @@
 
 @mixin recessed {
   border: 1px solid #100f0d;
-  background: #141615 url("/assets/textures/grain.webp");
+  background: #141615 var(--grain-texture);
   box-shadow: inset 0 2px 8px #000b, 0 1px rgb(222 206 170 / 15%);
 }

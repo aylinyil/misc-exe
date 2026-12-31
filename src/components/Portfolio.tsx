@@ -7,6 +7,7 @@ import { preload } from "react-dom";
 import type { AboutNotebookConfig } from "@/config/about";
 import { site } from "@/config/site";
 import { messages, pageTitle } from "@/config/messages";
+import { publicAsset } from "@/config/paths";
 import { projectCategories, projects } from "@/config/projects";
 import { AboutNotebook } from "./about/AboutNotebook";
 import { Archive } from "./archive/Archive";
@@ -32,7 +33,7 @@ const platforms = [...new Set(projects.flatMap((project) => project.platforms))]
 const categories = [...new Set(projects.map((project) => project.category))];
 
 export function Portfolio({ aboutNotebook }: { aboutNotebook: AboutNotebookConfig }) {
-  preload(aboutNotebook.cover.src, { as: "image" });
+  preload(publicAsset(aboutNotebook.cover.src), { as: "image" });
   const view = useSyncExternalStore<ReturnType<typeof getView>>(subscribeToView, getView, () => "archive");
   const [language, setLanguage] = useLanguage();
   const languageCode = language.toUpperCase();

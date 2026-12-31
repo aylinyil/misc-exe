@@ -6,6 +6,7 @@ import { useReducedMotion } from "motion/react";
 import { useCallback, useState, type CSSProperties, type Ref } from "react";
 import { attachTrailer } from "@/audio/sound";
 import { messages } from "@/config/messages";
+import { publicAsset } from "@/config/paths";
 import { projectCategories, type Project } from "@/config/projects";
 import type { Language } from "@/config/site";
 import { HardwareButton, Led, Screw } from "@/components/ui/Hardware";
@@ -50,7 +51,7 @@ export function Television({ language, project, playback, focused = false, butto
         onClick={focused ? toggle : onOpen}
       >
         {tv.housing ? (
-          <Image className={styles.housing} src={tv.housing.src} alt="" fill sizes="(max-width: 640px) 90vw, 380px" />
+          <Image className={styles.housing} src={publicAsset(tv.housing.src)} alt="" fill sizes="(max-width: 640px) 90vw, 380px" />
         ) : (
           <span className={styles.shell} aria-hidden="true">
             <Screw /><Screw />
@@ -72,7 +73,7 @@ export function Television({ language, project, playback, focused = false, butto
             if (!focused && event.pointerType === "mouse" && playback === "hover") onPause();
           }}
         >
-          <Image src={project.preview.src} alt="" fill sizes="(max-width: 640px) 76vw, 300px" style={{ objectPosition: project.preview.position }} />
+          <Image src={publicAsset(project.preview.src)} alt="" fill sizes="(max-width: 640px) 76vw, 300px" style={{ objectPosition: project.preview.position }} />
           {showVideo && trailer && (
             <video
               className={styles.video}
@@ -81,12 +82,12 @@ export function Television({ language, project, playback, focused = false, butto
               muted
               playsInline
               preload={focused ? "metadata" : "none"}
-              poster={focused ? project.preview.src : undefined}
+              poster={focused ? publicAsset(project.preview.src) : undefined}
               aria-hidden="true"
               onError={() => { setUnavailable(true); onPause(); }}
             >
               <source
-                src={trailer.src}
+                src={publicAsset(trailer.src)}
                 type={trailer.type}
                 onError={() => { setUnavailable(true); onPause(); }}
               />
@@ -95,7 +96,7 @@ export function Television({ language, project, playback, focused = false, butto
           <span className={styles.noise} data-glitch-noise="" aria-hidden="true" />
           {tv.effects.scanlines && <span className={styles.scanlines} aria-hidden="true" />}
           {tv.effects.reflection && <span className={styles.reflection} aria-hidden="true" />}
-          {tv.effects.overlay && <Image className={styles.overlay} src={tv.effects.overlay.src} alt="" fill sizes="(max-width: 640px) 76vw, 300px" />}
+          {tv.effects.overlay && <Image className={styles.overlay} src={publicAsset(tv.effects.overlay.src)} alt="" fill sizes="(max-width: 640px) 76vw, 300px" />}
           {(showVideo ? trailer?.placeholder : project.preview.placeholder) && (
             <span className={styles.demo}>DEMO</span>
           )}

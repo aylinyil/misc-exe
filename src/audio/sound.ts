@@ -1,4 +1,5 @@
 import manifest from "../../public/assets/audio/sfx/manifest.json";
+import { publicAsset } from "@/config/paths";
 
 type Sound = keyof typeof manifest.sounds;
 type Channel = "ambient" | "meow" | "controls";
@@ -37,7 +38,7 @@ function stop(name?: Sound) {
 function load(name: Sound, ctx: AudioContext) {
   const cached = buffers.get(name);
   if (cached) return cached;
-  const task = fetch(manifest.basePath + manifest.sounds[name].src, { signal: requests?.signal })
+  const task = fetch(publicAsset(manifest.basePath + manifest.sounds[name].src), { signal: requests?.signal })
     .then(response => {
       if (!response.ok) throw new Error(response.statusText);
       return response.arrayBuffer();

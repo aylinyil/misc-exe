@@ -1,13 +1,14 @@
 import base from "../../../public/assets/mascot/glitch/manifest.json";
 import expansion from "../../../public/assets/mascot/glitch/manifest-expansion.json";
 import { sound } from "@/audio/sound";
+import { publicAsset } from "@/config/paths";
 import type { Point } from "./route";
 
 export const sequences = { ...base.sequences, ...expansion.sequences };
 export type Pose = keyof typeof sequences;
 const facing: Partial<Record<Pose, string>> = { ...base.nativeDirection, ...expansion.nativeDirection };
 const { frameSize, anchor, mirrorLeft } = base;
-export const sheet = (pose: Pose) => "/assets/mascot/glitch/" + sequences[pose].sheet;
+export const sheet = (pose: Pose) => publicAsset("/assets/mascot/glitch/" + sequences[pose].sheet);
 const walkSpeed = .8;
 let sprites: Promise<HTMLImageElement[]> | undefined;
 
